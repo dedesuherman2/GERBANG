@@ -21,11 +21,12 @@ export default function Landing() {
       <div className="text-center mb-8 z-10">
         <div className="relative inline-block">
           {/* GA Logo with enhanced visibility */}
-          <div className="w-28 h-28 mx-auto mb-6 relative">
-            <div className="absolute inset-0 bg-gradient-to-br from-ga-red to-red-700 rounded-2xl shadow-2xl ring-2 ring-white/20"></div>
-            <div className="absolute inset-2 bg-black/80 rounded-xl flex items-center justify-center backdrop-blur-sm">
-              <span className="text-4xl font-bold text-white drop-shadow-lg">GA</span>
-            </div>
+          <div className="w-32 h-32 mx-auto mb-6 relative">
+            <img 
+              src="https://i.imgur.com/oewIrJ1.png" 
+              alt="Gerbang Astral Logo" 
+              className="w-full h-full object-contain drop-shadow-2xl filter brightness-110"
+            />
           </div>
           
           <h1 className="text-2xl font-bold mb-2 text-white drop-shadow-lg">Bersiaplah Untuk Melampaui</h1>
