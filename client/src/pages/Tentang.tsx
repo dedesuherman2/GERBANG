@@ -28,19 +28,19 @@ const teamMembers = [
     name: "BANG DHE",
     role: "Solo Explore / Editing / Kameramen",
     description: "Otak kreatif di balik terciptanya GERBANGTV, pengatur ide, konsep, dan arah eksplorasi astral dengan visi yang memadukan teknologi dan misteri.",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150"
+    avatar: "https://i.imgur.com/kRLgqqG.png"
   },
   {
     name: "BUNDA AYU",
     role: "Spritualist",
     description: "Ahli spiritual yang memimpin pengembangan konten mistis dan fenomena supranatural GERBANGTV",
-    avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b1e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150"
+    avatar: "https://i.imgur.com/LXqqRae.png"
   },
   {
     name: "BANG HADI",
     role: "Ilustrator Mahluk Halus & Tak Kasat Mata",
     description: "Ilustrator yang menghidupkan gambaran makhluk gaib dan fenomena tak kasat mata untuk memperkuat atmosfer GERBANGTV",
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150"
+    avatar: "https://i.imgur.com/49frwo9.png"
   }
 ];
 
@@ -101,11 +101,12 @@ export default function Tentang() {
         
         {/* Logo and Brand Section */}
         <div className="text-center mb-8">
-          <div className="w-24 h-24 mx-auto mb-6 relative">
-            <div className="absolute inset-0 bg-gradient-to-br from-gray-300 to-gray-600 rounded-2xl shadow-2xl"></div>
-            <div className="absolute inset-2 bg-ga-dark rounded-xl flex items-center justify-center">
-              <span className="text-2xl font-bold text-white">GA</span>
-            </div>
+          <div className="w-24 h-24 mx-auto mb-6">
+            <img 
+              src="https://i.imgur.com/oewIrJ1.png" 
+              alt="Gerbang Astral Logo"
+              className="w-full h-full object-contain"
+            />
           </div>
           
           <h1 className="text-3xl font-bold mb-4">
