@@ -44,7 +44,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-ga-dark text-white pb-20">
       {/* Header */}
-      <header className="bg-ga-gray border-b border-gray-800 sticky top-0 z-40">
+      <header className="bg-transparent border-b border-transparent sticky top-0 z-40">
         <div className="px-4 py-3 flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <img 
