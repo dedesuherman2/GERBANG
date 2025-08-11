@@ -47,9 +47,11 @@ export default function Dashboard() {
       <header className="bg-ga-gray border-b border-gray-800 sticky top-0 z-40">
         <div className="px-4 py-3 flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-gradient-to-br from-ga-red to-red-700 rounded-lg flex items-center justify-center">
-              <span className="text-sm font-bold">GA</span>
-            </div>
+            <img 
+              src="https://i.imgur.com/oewIrJ1.png" 
+              alt="GA Logo" 
+              className="w-8 h-8 object-contain"
+            />
             <span className="font-semibold text-lg">Gerbang Astral</span>
           </div>
           <div className="flex items-center space-x-3">

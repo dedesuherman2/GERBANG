@@ -40,38 +40,60 @@ export default function ImageSlideshow() {
   }, []);
 
   return (
-    <div className="relative mb-6">
-      <div className="slideshow-container relative h-64 overflow-hidden rounded-lg mx-4">
+    <div className="relative mb-6 -mx-4">
+      <div className="slideshow-container relative h-80 overflow-hidden">
         {slides.map((slide, index) => (
           <div
             key={index}
-            className={`absolute inset-0 transition-opacity duration-500 ${
+            className={`absolute inset-0 transition-opacity duration-1000 ${
               index === currentSlide ? "opacity-100" : "opacity-0"
             }`}
-            style={{
-              background: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('${slide.image}') center/cover`
-            }}
             data-testid={`slide-${index}`}
           >
-            <div className="absolute bottom-4 left-4 text-white">
-              <h3 className="text-xl font-bold">{slide.title}</h3>
-              <p className="text-sm opacity-90">{slide.description}</p>
+            <img
+              src={slide.image}
+              alt={slide.title}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+            <div className="absolute bottom-8 left-8 text-white">
+              <h3 className="text-2xl font-bold mb-2">{slide.title}</h3>
+              <p className="text-base opacity-90">{slide.description}</p>
             </div>
           </div>
         ))}
         
         {/* Navigation Dots */}
-        <div className="absolute bottom-4 right-4 flex space-x-2">
+        <div className="absolute bottom-8 right-8 flex space-x-3">
           {slides.map((_, index) => (
-            <div
+            <button
               key={index}
-              className={`w-2 h-2 bg-white rounded-full transition-opacity ${
-                index === currentSlide ? "opacity-100" : "opacity-50"
+              onClick={() => setCurrentSlide(index)}
+              className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                index === currentSlide 
+                  ? "bg-ga-red shadow-lg shadow-ga-red/50" 
+                  : "bg-white/40 hover:bg-white/60"
               }`}
               data-testid={`dot-${index}`}
-            ></div>
+            />
           ))}
         </div>
+
+        {/* Navigation arrows */}
+        <button
+          onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
+          className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-black/50 hover:bg-black/70 rounded-full flex items-center justify-center text-white transition-colors"
+          data-testid="carousel-prev"
+        >
+          <i className="fas fa-chevron-left"></i>
+        </button>
+        <button
+          onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
+          className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-black/50 hover:bg-black/70 rounded-full flex items-center justify-center text-white transition-colors"
+          data-testid="carousel-next"
+        >
+          <i className="fas fa-chevron-right"></i>
+        </button>
       </div>
     </div>
   );
