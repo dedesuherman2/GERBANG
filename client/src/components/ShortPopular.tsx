@@ -1,35 +1,62 @@
-const shortVideos = [
-  {
-    id: "1",
-    title: "Tips Editing Cepat",
-    views: "1.2M views",
-    duration: "0:30",
-    thumbnail: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=533"
-  },
-  {
-    id: "2",
-    title: "Dance Challenge Viral",
-    views: "890k views",
-    duration: "0:45",
-    thumbnail: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=533"
-  },
-  {
-    id: "3",
-    title: "Resep 1 Menit",
-    views: "654k views",
-    duration: "1:00",
-    thumbnail: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=533"
-  },
-  {
-    id: "4",
-    title: "Hack Smartphone",
-    views: "432k views",
-    duration: "0:40",
-    thumbnail: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=533"
-  }
-];
+import { useQuery } from "@tanstack/react-query";
+
+interface YouTubeVideo {
+  videoId: string;
+  title: string;
+  thumb: string;
+  kategori: string;
+}
 
 export default function ShortPopular() {
+  const { data: videos, isLoading, error } = useQuery({
+    queryKey: ["youtube-videos"],
+    queryFn: async (): Promise<YouTubeVideo[]> => {
+      const response = await fetch("https://script.google.com/macros/s/AKfycbz7zfhCEygWuWVjmuBUgavTbwnmugHek-myjOm9BVxu7GuGkpIc8yTHfx_HHXYtYVe3Yg/exec");
+      if (!response.ok) {
+        throw new Error("Failed to fetch videos");
+      }
+      return response.json();
+    }
+  });
+
+  if (isLoading) {
+    return (
+      <section className="mb-6">
+        <div className="flex justify-between items-center px-4 mb-3">
+          <h2 className="text-lg font-semibold">Short Popular</h2>
+          <button className="text-ga-red text-sm" data-testid="button-view-all-shorts">
+            Lihat Semua
+          </button>
+        </div>
+        <div className="flex space-x-3 overflow-x-auto px-4 pb-2 scrollbar-hide">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="flex-shrink-0 w-32">
+              <div className="bg-gray-800 rounded-lg aspect-[9/16] mb-2 animate-pulse"></div>
+              <div className="h-3 bg-gray-800 rounded mb-1 animate-pulse"></div>
+              <div className="h-2 bg-gray-800 rounded w-3/4 animate-pulse"></div>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  if (error || !videos) {
+    return (
+      <section className="mb-6">
+        <div className="flex justify-between items-center px-4 mb-3">
+          <h2 className="text-lg font-semibold">Short Popular</h2>
+          <button className="text-ga-red text-sm" data-testid="button-view-all-shorts">
+            Lihat Semua
+          </button>
+        </div>
+        <div className="px-4">
+          <p className="text-gray-400 text-sm">Failed to load videos</p>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="mb-6">
       <div className="flex justify-between items-center px-4 mb-3">
@@ -39,23 +66,31 @@ export default function ShortPopular() {
         </button>
       </div>
       <div className="flex space-x-3 overflow-x-auto px-4 pb-2 scrollbar-hide">
-        {shortVideos.map((video) => (
-          <div key={video.id} className="flex-shrink-0 w-32" data-testid={`short-video-${video.id}`}>
+        {videos.slice(9, 13).map((video, index) => (
+          <div 
+            key={video.videoId || index} 
+            className="flex-shrink-0 w-32 cursor-pointer hover:scale-105 transition-transform" 
+            data-testid={`short-video-${video.videoId}`}
+            onClick={() => window.open(`https://www.youtube.com/watch?v=${video.videoId}`, '_blank')}
+          >
             <div className="bg-gray-800 rounded-lg overflow-hidden mb-2 relative aspect-[9/16]">
               <img 
-                src={video.thumbnail} 
+                src={video.thumb} 
                 alt={video.title} 
                 className="w-full h-full object-cover" 
               />
               <div className="absolute bottom-2 right-2 bg-black bg-opacity-75 text-xs px-1 rounded">
-                {video.duration}
+                Short
               </div>
               <div className="absolute bottom-2 left-2 text-white">
                 <i className="fas fa-play text-lg"></i>
               </div>
+              <div className="absolute top-2 left-2 bg-ga-red text-white text-xs px-1 py-0.5 rounded">
+                {video.kategori}
+              </div>
             </div>
             <h3 className="text-xs font-medium line-clamp-2">{video.title}</h3>
-            <p className="text-xs text-gray-400">{video.views}</p>
+            <p className="text-xs text-gray-400">YouTube Short</p>
           </div>
         ))}
       </div>

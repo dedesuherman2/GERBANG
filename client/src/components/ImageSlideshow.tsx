@@ -2,29 +2,29 @@ import { useState, useEffect } from "react";
 
 const slides = [
   {
-    image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=600",
+    image: "https://i.imgur.com/5vxGXi9.jpeg",
     title: "Featured Content",
     description: "Discover amazing stories"
   },
   {
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=600",
-    title: "Tech Talks",
+    image: "https://i.imgur.com/UryhLUJ.jpeg",
+    title: "Tech Talks", 
     description: "Latest tech discussions"
   },
   {
-    image: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=600",
+    image: "https://i.imgur.com/7ARxme2.jpeg",
     title: "Creator Studio",
     description: "Behind the scenes"
   },
   {
-    image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=600",
+    image: "https://i.imgur.com/0htwQFr.jpeg",
     title: "Live Events",
     description: "Exclusive performances"
   },
   {
-    image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=600",
-    title: "Podcasts",
-    description: "Listen to great conversations"
+    image: "https://i.imgur.com/n156J4Z.jpeg",
+    title: "Premium Content",
+    description: "Exclusive shows and series"
   }
 ];
 

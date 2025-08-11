@@ -4,6 +4,16 @@
 
 Gerbang Astral is a content platform built as a full-stack web application that provides users with access to videos, podcasts, and merchandise. The platform features user authentication through Replit's OAuth system and offers a mobile-first interface with a content discovery system. The application is structured as a monorepo with a React frontend, Express.js backend, and PostgreSQL database using Drizzle ORM.
 
+## Recent Changes (January 2025)
+
+**Dashboard Integration with YouTube API:**
+- Updated carousel slideshow with 5 specific user-provided images from Imgur
+- Integrated all video sections (Video Recommendations, Video Popular, Short Popular, Podcast) with live YouTube data from Google Apps Script API
+- Added interactive hover effects, loading states, and error handling for all video components
+- Implemented clickable video thumbnails that open YouTube videos in new tabs
+- Added category badges and appropriate icons for different content types (play, microphone, etc.)
+- Enhanced mobile-responsive design with smooth animations and transitions
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
