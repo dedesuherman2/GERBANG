@@ -73,7 +73,7 @@ export default function VideoPopular() {
             key={video.videoId || index} 
             className="flex space-x-3 cursor-pointer hover:bg-gray-800/50 p-2 rounded-lg transition-colors" 
             data-testid={`popular-video-${video.videoId}`}
-            onClick={() => window.open(`https://www.youtube.com/watch?v=${video.videoId}`, '_blank')}
+            onClick={() => window.location.href = `/video?v=${video.videoId}`}
           >
             <div className="w-24 h-16 bg-gray-800 rounded-lg overflow-hidden relative flex-shrink-0">
               <img 

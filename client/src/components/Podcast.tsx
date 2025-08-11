@@ -71,7 +71,7 @@ export default function Podcast() {
             key={video.videoId || index} 
             className="flex-shrink-0 w-48 cursor-pointer hover:scale-105 transition-transform" 
             data-testid={`podcast-${video.videoId}`}
-            onClick={() => window.open(`https://www.youtube.com/watch?v=${video.videoId}`, '_blank')}
+            onClick={() => window.location.href = `/video?v=${video.videoId}`}
           >
             <div className="bg-gray-800 rounded-lg overflow-hidden mb-2 relative">
               <img 

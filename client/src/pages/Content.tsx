@@ -1,58 +1,38 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
+import { useQuery } from "@tanstack/react-query";
 
-const categories = ["Semua", "Video", "Podcast", "Tutorial", "Live"];
-
-const contentItems = [
-  {
-    id: "1",
-    title: "Video Production Tips",
-    timeAgo: "15 min ago",
-    thumbnail: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
-    category: "Video"
-  },
-  {
-    id: "2",
-    title: "Camera Techniques",
-    timeAgo: "1 hour ago",
-    thumbnail: "https://images.unsplash.com/photo-1542626991-cbc4e32524cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
-    category: "Tutorial"
-  },
-  {
-    id: "3",
-    title: "Home Studio Setup",
-    timeAgo: "2 hours ago",
-    thumbnail: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
-    category: "Video"
-  },
-  {
-    id: "4",
-    title: "Video Editing Guide",
-    timeAgo: "3 hours ago",
-    thumbnail: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
-    category: "Tutorial"
-  },
-  {
-    id: "5",
-    title: "Lifestyle Content",
-    timeAgo: "5 hours ago",
-    thumbnail: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
-    category: "Video"
-  },
-  {
-    id: "6",
-    title: "Social Media Strategy",
-    timeAgo: "1 day ago",
-    thumbnail: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
-    category: "Tutorial"
-  }
-];
+interface YouTubeVideo {
+  videoId: string;
+  title: string;
+  thumb: string;
+  kategori: string;
+}
 
 export default function Content() {
   const [activeCategory, setActiveCategory] = useState("Semua");
   const { toast } = useToast();
   const { isAuthenticated, isLoading } = useAuth();
+
+  // Fetch YouTube videos
+  const { data: videos, isLoading: videosLoading } = useQuery({
+    queryKey: ["youtube-videos"],
+    queryFn: async (): Promise<YouTubeVideo[]> => {
+      const response = await fetch("https://script.google.com/macros/s/AKfycbz7zfhCEygWuWVjmuBUgavTbwnmugHek-myjOm9BVxu7GuGkpIc8yTHfx_HHXYtYVe3Yg/exec");
+      if (!response.ok) {
+        throw new Error("Failed to fetch videos");
+      }
+      return response.json();
+    }
+  });
+
+  // Get unique categories from videos
+  const categories = ["Semua", ...Array.from(new Set(videos?.map(video => video.kategori).filter(Boolean) || []))];
+
+  const handleVideoClick = (videoId: string) => {
+    window.location.href = `/video?v=${videoId}`;
+  };
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
@@ -84,8 +64,8 @@ export default function Content() {
   }
 
   const filteredContent = activeCategory === "Semua" 
-    ? contentItems 
-    : contentItems.filter(item => item.category === activeCategory);
+    ? (videos || [])
+    : (videos || []).filter(video => video.kategori === activeCategory);
 
   return (
     <div className="min-h-screen bg-ga-dark text-white pb-20">
@@ -111,21 +91,50 @@ export default function Content() {
         </div>
 
         {/* Content Grid */}
-        <div className="grid grid-cols-2 gap-4">
-          {filteredContent.map((item) => (
-            <div key={item.id} className="bg-gray-800 rounded-lg overflow-hidden" data-testid={`content-item-${item.id}`}>
-              <img 
-                src={item.thumbnail} 
-                alt={item.title} 
-                className="w-full h-32 object-cover" 
-              />
-              <div className="p-3">
-                <h3 className="text-sm font-medium mb-1">{item.title}</h3>
-                <p className="text-xs text-gray-400">{item.timeAgo}</p>
+        {videosLoading ? (
+          <div className="grid grid-cols-2 gap-4">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <div key={i} className="bg-gray-800 rounded-lg overflow-hidden">
+                <div className="w-full h-32 bg-gray-700 animate-pulse"></div>
+                <div className="p-3">
+                  <div className="h-4 bg-gray-700 rounded mb-2 animate-pulse"></div>
+                  <div className="h-3 bg-gray-700 rounded w-1/2 animate-pulse"></div>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-4">
+            {filteredContent.map((video, index) => (
+              <div 
+                key={video.videoId || index} 
+                className="bg-gray-800 rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition-transform" 
+                data-testid={`content-item-${video.videoId}`}
+                onClick={() => handleVideoClick(video.videoId)}
+              >
+                <div className="relative">
+                  <img 
+                    src={video.thumb} 
+                    alt={video.title} 
+                    className="w-full h-32 object-cover" 
+                  />
+                  <div className="absolute bottom-2 right-2 bg-black bg-opacity-75 text-xs px-1 rounded">
+                    <i className="fas fa-play text-white"></i>
+                  </div>
+                  {video.kategori && (
+                    <div className="absolute top-2 left-2 bg-ga-red text-white text-xs px-1 py-0.5 rounded">
+                      {video.kategori}
+                    </div>
+                  )}
+                </div>
+                <div className="p-3">
+                  <h3 className="text-sm font-medium mb-1 line-clamp-2">{video.title}</h3>
+                  <p className="text-xs text-gray-400">YouTube • {video.kategori || 'Video'}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

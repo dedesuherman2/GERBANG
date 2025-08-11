@@ -73,7 +73,7 @@ export default function VideoRecommendations() {
                 src={video.thumb} 
                 alt={video.title} 
                 className="w-full h-28 object-cover" 
-                onClick={() => window.open(`https://www.youtube.com/watch?v=${video.videoId}`, '_blank')}
+                onClick={() => window.location.href = `/video?v=${video.videoId}`}
               />
               <div className="absolute bottom-2 right-2 bg-black bg-opacity-75 text-xs px-1 rounded">
                 <i className="fas fa-play text-white"></i>
