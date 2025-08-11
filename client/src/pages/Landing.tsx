@@ -6,38 +6,31 @@ export default function Landing() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-center items-center px-4 relative bg-ga-dark text-white">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute inset-0 bg-gradient-to-br from-ga-red/10 to-transparent"></div>
-        <div 
-          className="absolute top-0 left-0 w-full h-full" 
-          style={{
-            backgroundImage: "repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(220, 38, 38, 0.03) 10px, rgba(220, 38, 38, 0.03) 20px)"
-          }}
-        ></div>
-      </div>
+    <div className="min-h-screen flex flex-col justify-center items-center px-4 relative text-white">
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: "url('https://i.imgur.com/GROoaI8.jpeg')"
+        }}
+      ></div>
+      {/* Dark overlay for better text readability */}
+      <div className="absolute inset-0 bg-black/40"></div>
       
       {/* Logo Section */}
       <div className="text-center mb-8 z-10">
         <div className="relative inline-block">
-          {/* GA Logo */}
-          <div className="w-24 h-24 mx-auto mb-6 relative">
-            <div className="absolute inset-0 bg-gradient-to-br from-ga-red to-red-700 rounded-2xl shadow-2xl"></div>
-            <div className="absolute inset-2 bg-ga-dark rounded-xl flex items-center justify-center">
-              <span className="text-3xl font-bold text-white">GA</span>
-            </div>
-            {/* Claw marks effect */}
-            <div className="absolute inset-0 opacity-60">
-              <div className="absolute top-2 left-6 w-0.5 h-8 bg-ga-red transform rotate-12"></div>
-              <div className="absolute top-4 left-8 w-0.5 h-6 bg-ga-red transform rotate-12"></div>
-              <div className="absolute top-6 left-10 w-0.5 h-4 bg-ga-red transform rotate-12"></div>
+          {/* GA Logo with enhanced visibility */}
+          <div className="w-28 h-28 mx-auto mb-6 relative">
+            <div className="absolute inset-0 bg-gradient-to-br from-ga-red to-red-700 rounded-2xl shadow-2xl ring-2 ring-white/20"></div>
+            <div className="absolute inset-2 bg-black/80 rounded-xl flex items-center justify-center backdrop-blur-sm">
+              <span className="text-4xl font-bold text-white drop-shadow-lg">GA</span>
             </div>
           </div>
           
-          <h1 className="text-xl font-semibold mb-2 text-gray-300">Bersiaplah Untuk Melampaui</h1>
-          <h2 className="text-xl font-semibold mb-6 text-gray-300">Batas Logikamu</h2>
-          <p className="text-gray-400 text-sm mb-8">Untuk Melanjutkan Silakan Login</p>
+          <h1 className="text-2xl font-bold mb-2 text-white drop-shadow-lg">Bersiaplah Untuk Melampaui</h1>
+          <h2 className="text-2xl font-bold mb-6 text-white drop-shadow-lg">Batas Logikamu</h2>
+          <p className="text-gray-200 text-base mb-8 drop-shadow-md">Untuk Melanjutkan Silakan Login</p>
         </div>
       </div>
 
@@ -46,7 +39,7 @@ export default function Landing() {
         <Button 
           onClick={handleGoogleLogin}
           data-testid="button-google-login"
-          className="w-full bg-white text-gray-700 font-medium py-3 px-4 rounded-lg flex items-center justify-center space-x-3 hover:bg-gray-100 transition-colors shadow-lg"
+          className="w-full bg-white text-gray-700 font-medium py-4 px-6 rounded-lg flex items-center justify-center space-x-3 hover:bg-gray-100 transition-all duration-200 shadow-2xl hover:shadow-3xl border border-gray-200 backdrop-blur-sm"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
